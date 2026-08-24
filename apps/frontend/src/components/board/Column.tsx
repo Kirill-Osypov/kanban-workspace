@@ -19,7 +19,6 @@ export interface ColumnProps {
 }
 
 export function Column({ status, title, cards, onAddCard, onEditCard, onDeleteCard }: ColumnProps) {
-  // The column itself is a drop target so that empty columns still accept cards.
   const { setNodeRef, isOver } = useDroppable({ id: status, data: { type: 'column', status } });
 
   const cardIds = cards.map((card) => card._id);

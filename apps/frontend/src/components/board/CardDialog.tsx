@@ -33,7 +33,6 @@ export function CardDialog({ boardId, target, onClose }: CardDialogProps) {
 
   const form = useZodForm(cardSchema, { defaultValues: EMPTY_VALUES });
 
-  // Reloads the form whenever a different card (or column) is targeted.
   useEffect(() => {
     if (!target) {
       return;
@@ -46,7 +45,6 @@ export function CardDialog({ boardId, target, onClose }: CardDialogProps) {
     );
     createState.reset();
     updateState.reset();
-    // The mutation `reset` helpers are stable, and `form` is a stable object.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target]);
 

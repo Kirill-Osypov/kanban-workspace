@@ -7,6 +7,7 @@ import { useZodForm } from '@/lib/useZodForm';
 import { boardTitleSchema, type BoardTitleValues } from '@/lib/validation';
 import { getApiErrorMessage } from '@/store/api/baseApi';
 import { useRenameBoardMutation } from '@/store/api/boardsApi';
+import { clsx } from 'clsx';
 import styles from './BoardTitleForm.module.scss';
 
 export interface BoardTitleFormProps {
@@ -20,7 +21,6 @@ export function BoardTitleForm({ boardId, title }: BoardTitleFormProps) {
 
   const form = useZodForm(boardTitleSchema, { defaultValues: { title } });
 
-  // Keeps the input in sync when the board is renamed elsewhere or refetched.
   useEffect(() => {
     if (!editing) {
       form.reset({ title });
@@ -63,13 +63,12 @@ export function BoardTitleForm({ boardId, title }: BoardTitleFormProps) {
 
   return (
     <form
-      className={styles['board-title']}
+      className={clsx(styles['board-title'], styles['board-title--editing'])}
       onSubmit={form.handleSubmit(onSubmit)}
       noValidate
       data-testid="board-title-form"
     >
       <div className={styles['board-title__field']}>
-        {/* Focus follows the heading the user just activated. */}
         <input
           className={styles['board-title__input']}
           aria-label="Board name"

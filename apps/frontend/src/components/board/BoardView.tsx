@@ -41,7 +41,6 @@ export function BoardView({ boardId }: BoardViewProps) {
   const [draggedId, setDraggedId] = useState<string | null>(null);
 
   const sensors = useSensors(
-    // A small threshold keeps a click on the drag handle from starting a drag.
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
