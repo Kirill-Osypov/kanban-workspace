@@ -1,6 +1,6 @@
 # Project Context
 This is a monorepo task management application.
-The workspace consists of a Next.js frontend, an Express.js backend, and a Playwright E2E testing suite.
+The workspace consists of a Next.js frontend and an Express.js backend.
 Strict adherence to TypeScript is obligatory across all workspace packages.
 
 # Package Manager
