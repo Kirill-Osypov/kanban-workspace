@@ -38,11 +38,12 @@ pnpm dev:backend    # http://localhost:4000
 
 | Метод              | Путь              | Описание                             |
 | ------------------ | ----------------- | ------------------------------------ |
-| `GET`              | `/health`         | Healthcheck                          |
-| `GET/POST`         | `/api/boards`     | Список / создание досок              |
-| `GET/PATCH/DELETE` | `/api/boards/:id` | Доска по id                          |
-| `GET/POST`         | `/api/cards`      | Карточки (`GET` требует `?boardId=`) |
-| `GET/PATCH/DELETE` | `/api/cards/:id`  | Карточка по id                       |
+| `GET`              | `/health`              | Healthcheck                                      |
+| `GET/POST`         | `/api/boards`          | Список / создание досок                          |
+| `GET/PATCH/DELETE` | `/api/boards/:id`      | Доска по `_id` (`GET` сразу с карточками)        |
+| `GET/POST`         | `/api/cards`           | Карточки (`GET` требует `?boardId=`)             |
+| `GET/PATCH/DELETE` | `/api/cards/:id`       | Карточка по id (PATCH: title, description)       |
+| `PATCH`            | `/api/cards/:id/move`  | Смена `status` и `order`, соседние order сдвигаются |
 
 Аутентификации нет — доступ анонимный.
 

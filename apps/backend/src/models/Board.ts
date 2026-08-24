@@ -1,41 +1,32 @@
 import { Schema, model, type HydratedDocument, type Model, Types } from 'mongoose';
-
-export interface BoardColumn {
-  id: string;
-  title: string;
-  order: number;
-}
+import { TITLE_MAX_LENGTH } from '../validation/limits.js';
 
 export interface BoardAttrs {
   title: string;
-  columns: BoardColumn[];
+  createdAt: Date;
+  updatedAt?: Date;
 }
 
 export type BoardDocument = HydratedDocument<BoardAttrs>;
 
-const boardColumnSchema = new Schema<BoardColumn>(
-  {
-    id: { type: String, required: true },
-    title: { type: String, required: true, trim: true },
-    order: { type: Number, required: true, default: 0 },
-  },
-  { _id: false },
-);
-
 const boardSchema = new Schema<BoardAttrs>(
   {
-    title: { type: String, required: true, trim: true },
-    columns: {
-      type: [boardColumnSchema],
-      default: [
-        { id: 'todo', title: 'To Do', order: 0 },
-        { id: 'in-progress', title: 'In Progress', order: 1 },
-        { id: 'done', title: 'Done', order: 2 },
-      ],
-    },
+    title: { type: String, required: true, trim: true, maxlength: TITLE_MAX_LENGTH },
+    createdAt: { type: Date, default: Date.now, immutable: true },
+    updatedAt: { type: Date },
   },
-  { timestamps: true },
+  { versionKey: false },
 );
+
+boardSchema.pre('save', function setUpdatedAtOnSave() {
+  if (!this.isNew) {
+    this.updatedAt = new Date();
+  }
+});
+
+boardSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], function setUpdatedAtOnUpdate() {
+  this.set({ updatedAt: new Date() });
+});
 
 export const Board: Model<BoardAttrs> = model<BoardAttrs>('Board', boardSchema);
 

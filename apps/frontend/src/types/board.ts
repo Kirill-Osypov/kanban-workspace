@@ -1,24 +1,23 @@
+export type CardStatus = 'todo' | 'in-progress' | 'done';
+
 export interface Card {
   _id: string;
   title: string;
   description: string;
   boardId: string;
-  columnId: string;
+  status: CardStatus;
   order: number;
   createdAt: string;
-  updatedAt: string;
-}
-
-export interface BoardColumn {
-  id: string;
-  title: string;
-  order: number;
+  updatedAt?: string;
 }
 
 export interface Board {
   _id: string;
   title: string;
-  columns: BoardColumn[];
   createdAt: string;
-  updatedAt: string;
+  updatedAt?: string;
+}
+
+export interface BoardWithCards extends Board {
+  cards: Card[];
 }

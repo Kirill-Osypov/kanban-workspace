@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import mongoose from 'mongoose';
 
 export class HttpError extends Error {
   readonly statusCode: number;
@@ -22,6 +23,17 @@ export function errorHandler(
 ): void {
   if (err instanceof HttpError) {
     res.status(err.statusCode).json({ error: err.message });
+    return;
+  }
+
+  if (err instanceof mongoose.Error.CastError) {
+    res.status(400).json({ error: 'Invalid id' });
+    return;
+  }
+
+  if (err instanceof mongoose.Error.ValidationError) {
+    const first = Object.values(err.errors)[0];
+    res.status(400).json({ error: first?.message ?? 'Validation error' });
     return;
   }
 

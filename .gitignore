@@ -2,6 +2,7 @@
 node_modules/
 .pnp
 .pnp.js
+.pnpm-store/
 
 # Build / output
 dist/
@@ -47,3 +48,6 @@ yarn.lock
 *.pem
 .vercel
 .cache/
+
+test-task.md
+PLAN.md

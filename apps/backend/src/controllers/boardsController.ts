@@ -2,83 +2,58 @@ import type { RequestHandler } from 'express';
 import { Board } from '../models/Board.js';
 import { Card } from '../models/Card.js';
 import { HttpError } from '../middleware/errorHandler.js';
+import { parseOrThrow } from '../validation/parse.js';
+import { createBoardSchema, idParamSchema, updateBoardSchema } from '../validation/schemas.js';
 
-export const listBoards: RequestHandler = async (_req, res, next) => {
-  try {
-    const boards = await Board.find().sort({ createdAt: -1 }).lean();
-    res.json(boards);
-  } catch (error) {
-    next(error);
-  }
+export const listBoards: RequestHandler = async (_req, res) => {
+  const boards = await Board.find().sort({ createdAt: -1 }).lean();
+  res.json(boards);
 };
 
-export const getBoard: RequestHandler = async (req, res, next) => {
-  try {
-    const board = await Board.findById(req.params.id).lean();
-    if (!board) {
-      throw new HttpError(404, 'Board not found');
-    }
-    res.json(board);
-  } catch (error) {
-    next(error);
+export const getBoard: RequestHandler = async (req, res) => {
+  const { id } = parseOrThrow(idParamSchema, req.params);
+  const board = await Board.findById(id).lean();
+  if (!board) {
+    throw new HttpError(404, 'Board not found');
   }
+
+  const cards = await Card.find({ boardId: board._id }).sort({ status: 1, order: 1, _id: 1 }).lean();
+  res.json({ ...board, cards });
 };
 
-export const createBoard: RequestHandler = async (req, res, next) => {
-  try {
-    const title = typeof req.body.title === 'string' ? req.body.title.trim() : '';
-    if (!title) {
-      throw new HttpError(400, 'Title is required');
-    }
-
-    const board = await Board.create({ title });
-    res.status(201).json(board);
-  } catch (error) {
-    next(error);
-  }
+export const createBoard: RequestHandler = async (req, res) => {
+  const { title } = parseOrThrow(createBoardSchema, req.body);
+  const board = await Board.create({ title });
+  res.status(201).json(board);
 };
 
-export const updateBoard: RequestHandler = async (req, res, next) => {
-  try {
-    const updates: { title?: string; columns?: unknown } = {};
+export const updateBoard: RequestHandler = async (req, res) => {
+  const { id } = parseOrThrow(idParamSchema, req.params);
+  const { title } = parseOrThrow(updateBoardSchema, req.body);
 
-    if (typeof req.body.title === 'string') {
-      const title = req.body.title.trim();
-      if (!title) {
-        throw new HttpError(400, 'Title cannot be empty');
-      }
-      updates.title = title;
-    }
-
-    if (Array.isArray(req.body.columns)) {
-      updates.columns = req.body.columns;
-    }
-
-    const board = await Board.findByIdAndUpdate(req.params.id, updates, {
+  const board = await Board.findByIdAndUpdate(
+    id,
+    { title },
+    {
       new: true,
       runValidators: true,
-    }).lean();
+    },
+  ).lean();
 
-    if (!board) {
-      throw new HttpError(404, 'Board not found');
-    }
-
-    res.json(board);
-  } catch (error) {
-    next(error);
+  if (!board) {
+    throw new HttpError(404, 'Board not found');
   }
+
+  res.json(board);
 };
 
-export const deleteBoard: RequestHandler = async (req, res, next) => {
-  try {
-    const board = await Board.findByIdAndDelete(req.params.id).lean();
-    if (!board) {
-      throw new HttpError(404, 'Board not found');
-    }
-
-    await Card.deleteMany({ boardId: board._id as typeof board._id });
-    res.status(204).send();
-  } catch (error) {
-    next(error);
+export const deleteBoard: RequestHandler = async (req, res) => {
+  const { id } = parseOrThrow(idParamSchema, req.params);
+  const board = await Board.findByIdAndDelete(id).lean();
+  if (!board) {
+    throw new HttpError(404, 'Board not found');
   }
+
+  await Card.deleteMany({ boardId: board._id });
+  res.status(204).send();
 };
