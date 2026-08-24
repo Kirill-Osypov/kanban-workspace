@@ -1,0 +1,33 @@
+# Project Context
+This is a monorepo task management application.
+The workspace consists of a Next.js frontend, an Express.js backend, and a Playwright E2E testing suite.
+Strict adherence to TypeScript is obligatory across all workspace packages.
+
+# Package Manager
+- Use pnpm EXCLUSIVELY for all installs, adds, removes, and scripts.
+- Do NOT use npm or yarn.
+- Workspace config lives in `pnpm-workspace.yaml` (not npm `workspaces` in package.json).
+- Prefer `pnpm add`, `pnpm add -D`, `pnpm install`, and `pnpm --filter <pkg> <script>`.
+
+# Frontend Constraints (Next.js)
+- Framework: Next.js with React.
+- Paradigms: Use Functional Components and Hooks EXCLUSIVELY. Zero class components.
+- State Management: Redux Toolkit (RTK) for global data state.
+- Styling: Sass (.scss) strictly following the BEM (Block Element Modifier) methodology. DO NOT use Tailwind CSS.
+- Interactions: Use `dnd-kit` for drag-and-drop features.
+
+# Backend Constraints (Express.js)
+- Framework: Express.js.
+- Database: MongoDB.
+- Architecture: RESTful API for board and card CRUD operations.
+- Auth: Anonymous access only. Do not implement user authentication.
+
+# Testing Constraints (Playwright)
+- Framework: Playwright.
+- Scope: Write End-to-End (E2E) tests covering board creation, card management, and drag-and-drop flows.
+- Location: All E2E tests must be isolated in the dedicated `tests` directory.
+
+# General Coding Standards
+- TypeScript: Strict mode enabled. Do not use `any` types. Provide explicit typing for interfaces, API responses, and Redux state.
+- Formatting & Linting: Code must comply with ESLint and Prettier rules.
+- Structure: Maintain clean separation of concerns within the monorepo workspaces.

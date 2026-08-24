@@ -1,0 +1,23 @@
+{
+  "name": "kanban-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo kanban task management app",
+  "packageManager": "pnpm@11.23.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:frontend": "pnpm --filter @kanban/frontend dev",
+    "dev:backend": "pnpm --filter @kanban/backend dev",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,scss,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,scss,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}
