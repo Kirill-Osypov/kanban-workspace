@@ -6,4 +6,7 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   mongodb-memory-server: true
+  # msw's postinstall only copies the browser service worker into a public dir;
+  # the frontend tests intercept requests in Node, so it is not needed.
+  msw: false
   unrs-resolver: true

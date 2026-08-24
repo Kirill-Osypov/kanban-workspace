@@ -22,11 +22,6 @@ Strict adherence to TypeScript is obligatory across all workspace packages.
 - Architecture: RESTful API for board and card CRUD operations.
 - Auth: Anonymous access only. Do not implement user authentication.
 
-# Testing Constraints (Playwright)
-- Framework: Playwright.
-- Scope: Write End-to-End (E2E) tests covering board creation, card management, and drag-and-drop flows.
-- Location: All E2E tests must be isolated in the dedicated `tests` directory.
-
 # General Coding Standards
 - TypeScript: Strict mode enabled. Do not use `any` types. Provide explicit typing for interfaces, API responses, and Redux state.
 - Formatting & Linting: Code must comply with ESLint and Prettier rules.
