@@ -21,3 +21,8 @@ export interface Board {
 export interface BoardWithCards extends Board {
   cards: Card[];
 }
+
+/** Error body returned by the backend `errorHandler` for every 4xx/5xx. */
+export interface ApiErrorBody {
+  error: string;
+}

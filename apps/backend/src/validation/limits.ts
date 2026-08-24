@@ -1,2 +1,3 @@
 export const TITLE_MAX_LENGTH = 120;
 export const DESCRIPTION_MAX_LENGTH = 2000;
+export const BOARDS_LIST_MAX_LIMIT = 100;

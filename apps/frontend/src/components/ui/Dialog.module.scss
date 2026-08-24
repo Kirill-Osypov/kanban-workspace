@@ -1,0 +1,67 @@
+@use 'styles/mixins' as mixins;
+
+.dialog {
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--color-overlay);
+    transition: opacity 150ms ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  &__viewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    overflow-y: auto;
+  }
+
+  &__popup {
+    width: 100%;
+    max-width: 30rem;
+    padding: var(--space-lg);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  &__title {
+    margin: 0 0 var(--space-xs);
+    font-size: 1.125rem;
+  }
+
+  &__description {
+    margin: 0 0 var(--space-md);
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+}

@@ -5,6 +5,9 @@
   "description": "Monorepo kanban task management app",
   "packageManager": "pnpm@11.23.0",
   "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d --wait",
     "dev": "pnpm -r --parallel run dev",
     "dev:frontend": "pnpm --filter @kanban/frontend dev",
     "dev:backend": "pnpm --filter @kanban/backend dev",

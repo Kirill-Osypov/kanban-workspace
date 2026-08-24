@@ -3,10 +3,21 @@ import { Board } from '../models/Board.js';
 import { Card } from '../models/Card.js';
 import { HttpError } from '../middleware/errorHandler.js';
 import { parseOrThrow } from '../validation/parse.js';
-import { createBoardSchema, idParamSchema, updateBoardSchema } from '../validation/schemas.js';
+import {
+  createBoardSchema,
+  idParamSchema,
+  listBoardsQuerySchema,
+  updateBoardSchema,
+} from '../validation/schemas.js';
 
-export const listBoards: RequestHandler = async (_req, res) => {
-  const boards = await Board.find().sort({ createdAt: -1 }).lean();
+export const listBoards: RequestHandler = async (req, res) => {
+  const { limit } = parseOrThrow(listBoardsQuerySchema, req.query);
+  const query = Board.find().sort({ createdAt: -1, _id: -1 });
+  if (limit !== undefined) {
+    query.limit(limit);
+  }
+
+  const boards = await query.lean();
   res.json(boards);
 };
 

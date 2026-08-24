@@ -1,0 +1,107 @@
+@use 'styles/mixins' as mixins;
+
+.recent-boards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  &__heading {
+    margin: 0;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    @include mixins.surface;
+
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 120ms ease,
+      transform 120ms ease;
+
+    &:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+  }
+
+  &__title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  &__id {
+    font-family: var(--font-mono);
+  }
+
+  &__empty {
+    margin: 0;
+    padding: var(--space-lg);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  &__skeleton {
+    height: 3.5rem;
+    border-radius: var(--radius);
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-sunken) 25%,
+      var(--color-surface) 50%,
+      var(--color-surface-sunken) 75%
+    );
+    background-size: 200% 100%;
+    animation: recent-boards-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @include mixins.mobile {
+    &__item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-xs);
+    }
+
+    &__meta {
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+  }
+}
+
+@keyframes recent-boards-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}

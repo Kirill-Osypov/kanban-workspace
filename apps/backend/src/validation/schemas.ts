@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { CARD_STATUSES } from '../models/Card.js';
-import { DESCRIPTION_MAX_LENGTH, TITLE_MAX_LENGTH } from './limits.js';
+import { BOARDS_LIST_MAX_LIMIT, DESCRIPTION_MAX_LENGTH, TITLE_MAX_LENGTH } from './limits.js';
 
 const titleSchema = z
   .string()
@@ -17,6 +17,15 @@ export const mongoIdSchema = z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid id')
 
 export const idParamSchema = z.object({
   id: mongoIdSchema,
+});
+
+export const listBoardsQuerySchema = z.object({
+  limit: z.coerce
+    .number()
+    .int('limit must be an integer')
+    .min(1, 'limit must be at least 1')
+    .max(BOARDS_LIST_MAX_LIMIT, `limit must be at most ${BOARDS_LIST_MAX_LIMIT}`)
+    .optional(),
 });
 
 export const createBoardSchema = z.object({

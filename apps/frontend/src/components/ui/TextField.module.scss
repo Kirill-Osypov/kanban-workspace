@@ -1,0 +1,43 @@
+@use 'styles/mixins' as mixins;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+
+  &__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  &__input {
+    @include mixins.field-base;
+
+    &--textarea {
+      resize: vertical;
+      min-height: 5.5rem;
+    }
+
+    &--invalid {
+      border-color: var(--color-danger);
+
+      &:focus-visible {
+        border-color: var(--color-danger);
+        box-shadow: 0 0 0 3px rgb(185 28 28 / 25%);
+      }
+    }
+  }
+
+  &__message {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+
+    &--error {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--color-danger);
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { app, createBoard, createCard, missingId, seedColumn } from './helpers/api.js';
 import type { BoardResponse, BoardWithCardsResponse, ErrorResponse } from './helpers/api.js';
 import { Card } from '../src/models/Card.js';
-import { TITLE_MAX_LENGTH } from '../src/validation/limits.js';
+import { BOARDS_LIST_MAX_LIMIT, TITLE_MAX_LENGTH } from '../src/validation/limits.js';
 
 const delay = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -67,6 +67,45 @@ describe('GET /api/boards', () => {
 
     expect(boards.map((board) => board._id)).toEqual([third._id, second._id, first._id]);
   });
+
+  it('returns only the newest boards when limit is given', async () => {
+    const first = await createBoard('First');
+    await delay(10);
+    const second = await createBoard('Second');
+    await delay(10);
+    const third = await createBoard('Third');
+
+    const response = await request(app).get('/api/boards?limit=2').expect(200);
+    const boards = response.body as BoardResponse[];
+
+    expect(boards.map((board) => board._id)).toEqual([third._id, second._id]);
+    expect(boards.map((board) => board._id)).not.toContain(first._id);
+  });
+
+  it('returns every board when limit exceeds the collection size', async () => {
+    await createBoard('A');
+    await createBoard('B');
+
+    const response = await request(app).get('/api/boards?limit=10').expect(200);
+    expect(response.body as BoardResponse[]).toHaveLength(2);
+  });
+
+  it(`accepts the maximum limit of ${BOARDS_LIST_MAX_LIMIT}`, async () => {
+    await createBoard('A');
+
+    const response = await request(app)
+      .get(`/api/boards?limit=${BOARDS_LIST_MAX_LIMIT}`)
+      .expect(200);
+    expect(response.body as BoardResponse[]).toHaveLength(1);
+  });
+
+  it.each(['0', '-1', '1.5', 'abc', '', String(BOARDS_LIST_MAX_LIMIT + 1)])(
+    'responds with 400 for the invalid limit "%s"',
+    async (limit) => {
+      const response = await request(app).get(`/api/boards?limit=${limit}`).expect(400);
+      expect((response.body as ErrorResponse).error).toBeTruthy();
+    },
+  );
 });
 
 describe('GET /api/boards/:id', () => {

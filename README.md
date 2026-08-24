@@ -4,29 +4,38 @@ Monorepo для анонимных kanban-досок: Next.js фронтенд, 
 
 ## Стек
 
-| Пакет              | Путь            | Технологии                                         |
-| ------------------ | --------------- | -------------------------------------------------- |
-| `@kanban/frontend` | `apps/frontend` | Next.js, React, Redux Toolkit, Sass (BEM), dnd-kit |
-| `@kanban/backend`  | `apps/backend`  | Express, TypeScript, MongoDB (Mongoose)            |
-| E2E                | `tests`         | Playwright (пока не настроен)                      |
+| Пакет              | Путь            | Технологии                                                                     |
+| ------------------ | --------------- | ------------------------------------------------------------------------------ |
+| `@kanban/frontend` | `apps/frontend` | Next.js, React, RTK Query, Base UI, react-hook-form + zod, Sass (BEM), dnd-kit |
+| `@kanban/backend`  | `apps/backend`  | Express, TypeScript, MongoDB (Mongoose)                                        |
+| E2E                | `tests`         | Playwright (пока не настроен)                                                  |
 
 ## Требования
 
 - Node.js >= 20
 - **pnpm** >= 9 (единственный пакетный менеджер проекта)
-- MongoDB (локально или Atlas)
+- Docker (для локальной MongoDB) либо своя MongoDB / Atlas
 
 ## Установка
 
 ```bash
 pnpm install
 cp apps/backend/.env.example apps/backend/.env
+cp apps/frontend/.env.example apps/frontend/.env.local
 ```
 
 ## Разработка
 
+Сначала база — без неё backend упадёт с `MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017`:
+
 ```bash
-# оба приложения параллельно
+pnpm db:up      # MongoDB в docker, ждёт готовности healthcheck
+```
+
+Затем приложения:
+
+```bash
+# оба параллельно
 pnpm dev
 
 # по отдельности
@@ -34,12 +43,23 @@ pnpm dev:frontend   # http://localhost:3000
 pnpm dev:backend    # http://localhost:4000
 ```
 
+Управление базой:
+
+```bash
+pnpm db:down    # остановить (данные в volume сохраняются)
+pnpm db:reset   # снести volume и поднять чистую базу
+```
+
+`docker-compose.yml` поднимает MongoDB как однонодовый replica set (`rs0`): `PATCH /api/cards/:id/move`
+работает в транзакции, а на standalone-сервере уходил бы в fallback-ветку. Строка подключения по
+умолчанию — `mongodb://127.0.0.1:27017/kanban` в `apps/backend/.env`; для Atlas просто замените её.
+
 ## API (backend)
 
 | Метод              | Путь                  | Описание                                            |
 | ------------------ | --------------------- | --------------------------------------------------- |
 | `GET`              | `/health`             | Healthcheck                                         |
-| `GET/POST`         | `/api/boards`         | Список / создание досок                             |
+| `GET/POST`         | `/api/boards`         | Список (новые первыми, `?limit=N`) / создание досок |
 | `GET/PATCH/DELETE` | `/api/boards/:id`     | Доска по `_id` (`GET` сразу с карточками)           |
 | `GET/POST`         | `/api/cards`          | Карточки (`GET` требует `?boardId=`)                |
 | `GET/PATCH/DELETE` | `/api/cards/:id`      | Карточка по id (PATCH: title, description)          |

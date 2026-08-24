@@ -1,0 +1,45 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 4rem var(--space-md);
+  text-align: center;
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  &__button {
+    padding: 0.625rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
+
+  &__link {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+}

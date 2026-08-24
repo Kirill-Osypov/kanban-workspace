@@ -1,37 +1,59 @@
+@use 'styles/mixins' as mixins;
+
 .home {
-  display: flex;
   min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
 
   &__content {
-    max-width: 40rem;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
   }
 
   &__title {
-    margin: 0 0 var(--space-md);
-    font-size: 2.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    margin: 0;
+    font-size: 1.75rem;
   }
 
   &__subtitle {
-    margin: 0 0 var(--space-lg);
+    margin: 0;
     color: var(--color-text-muted);
-    font-size: 1.125rem;
-    line-height: 1.6;
+    max-width: 34rem;
   }
 
-  &__meta {
-    display: inline-block;
-    padding: var(--space-sm) var(--space-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
+  &__actions {
+    @include mixins.surface(var(--space-md));
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    box-shadow: var(--shadow-sm);
+
+    > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    // Keeps "New board" level with the input, not with its label.
+    > button {
+      margin-top: 1.4rem;
+    }
+
+    @include mixins.mobile {
+      flex-direction: column;
+      align-items: stretch;
+
+      > button {
+        margin-top: 0;
+      }
+    }
   }
 }

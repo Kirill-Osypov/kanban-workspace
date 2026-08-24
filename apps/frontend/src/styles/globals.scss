@@ -2,16 +2,30 @@
 :root {
   --color-bg: #f5f5f4;
   --color-surface: #ffffff;
+  --color-surface-sunken: #ebe9e7;
   --color-text: #1c1917;
   --color-text-muted: #78716c;
   --color-accent: #0f766e;
+  --color-accent-hover: #0d5f59;
+  --color-accent-soft: #ccfbf1;
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-soft: #fee2e2;
   --color-border: #e7e5e4;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-border-strong: #d6d3d1;
+  --color-overlay: rgb(28 25 23 / 45%);
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
   --space-lg: 2rem;
   --radius: 8px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 1px 2px rgb(28 25 23 / 8%);
+  --shadow-md: 0 4px 12px rgb(28 25 23 / 12%);
+  --shadow-lg: 0 16px 40px rgb(28 25 23 / 18%);
+  --focus-ring: 0 0 0 3px rgb(15 118 110 / 35%);
 }
 
 *,
@@ -31,5 +45,40 @@ body {
   font-family: var(--font-sans);
   background: var(--color-bg);
   color: var(--color-text);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Manrope runs wide and tall, so headings need tighter tracking and leading to
+// stay compact in card and column layouts.
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+// Keeps hex board IDs readable: equal-width digits and no ligature substitution.
+code,
+time {
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+// Base UI locks scroll on open dialogs and compensates the scrollbar width.
+body[data-base-ui-scroll-locked] {
+  overflow: hidden;
 }

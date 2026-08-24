@@ -1,0 +1,80 @@
+@use 'styles/mixins' as mixins;
+
+.card {
+  @include mixins.surface(0.75rem);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'handle content'
+    '.      actions';
+  gap: var(--space-xs) var(--space-sm);
+  box-shadow: var(--shadow-sm);
+
+  &--dragging {
+    opacity: 0.4;
+  }
+
+  &--overlay {
+    box-shadow: var(--shadow-md);
+    cursor: grabbing;
+    rotate: 1.5deg;
+  }
+
+  &__handle {
+    grid-area: handle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: grab;
+    touch-action: none;
+
+    &:hover {
+      background: var(--color-surface-sunken);
+      color: var(--color-text);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &__content {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  &__description {
+    @include mixins.truncate-lines(4);
+
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  &__actions {
+    grid-area: actions;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+  }
+}

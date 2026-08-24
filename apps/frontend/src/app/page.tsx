@@ -1,16 +1,27 @@
+import { CreateBoardButton } from '@/components/home/CreateBoardButton';
+import { LoadBoardForm } from '@/components/home/LoadBoardForm';
+import { RecentBoards } from '@/components/home/RecentBoards';
 import styles from './page.module.scss';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.home}>
-      <main className={styles.home__content}>
-        <h1 className={styles.home__title}>Kanban Workspace</h1>
-        <p className={styles.home__subtitle}>
-          Anonymous boards and cards. Drag-and-drop columns powered by dnd-kit, state with Redux
-          Toolkit, styles with Sass (BEM).
-        </p>
-        <span className={styles.home__meta}>apps/frontend · Next.js</span>
-      </main>
-    </div>
+    <main className={styles.home}>
+      <div className={styles.home__content}>
+        <header className={styles.home__header}>
+          <h1 className={styles.home__title}>Kanban Workspace</h1>
+          <p className={styles.home__subtitle}>
+            Open a board by its ID, pick one of the recent boards, or start a new one. No sign-up
+            needed.
+          </p>
+        </header>
+
+        <div className={styles.home__actions}>
+          <LoadBoardForm />
+          <CreateBoardButton />
+        </div>
+
+        <RecentBoards />
+      </div>
+    </main>
   );
 }
