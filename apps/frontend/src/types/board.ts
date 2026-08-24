@@ -8,14 +8,14 @@ export interface Card {
   status: CardStatus;
   order: number;
   createdAt: string;
-  updatedAt?: string;
+  updatedAt: string;
 }
 
 export interface Board {
   _id: string;
   title: string;
   createdAt: string;
-  updatedAt?: string;
+  updatedAt: string;
 }
 
 export interface BoardWithCards extends Board {

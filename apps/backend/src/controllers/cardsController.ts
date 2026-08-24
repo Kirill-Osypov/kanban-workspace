@@ -67,7 +67,7 @@ export const updateCard: RequestHandler = async (req, res) => {
     id,
     { $set },
     {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     },
   ).lean();

@@ -12,7 +12,7 @@ export interface CardAttrs {
   status: CardStatus;
   order: number;
   createdAt: Date;
-  updatedAt?: Date;
+  updatedAt: Date;
 }
 
 export type CardDocument = HydratedDocument<CardAttrs>;
@@ -29,21 +29,9 @@ const cardSchema = new Schema<CardAttrs>(
       default: 'todo',
     },
     order: { type: Number, required: true, default: 0, min: 0 },
-    createdAt: { type: Date, default: Date.now, immutable: true },
-    updatedAt: { type: Date },
   },
-  { versionKey: false },
+  { versionKey: false, timestamps: true },
 );
-
-cardSchema.pre('save', function setUpdatedAtOnSave() {
-  if (!this.isNew) {
-    this.updatedAt = new Date();
-  }
-});
-
-cardSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], function setUpdatedAtOnUpdate() {
-  this.set({ updatedAt: new Date() });
-});
 
 cardSchema.index({ boardId: 1, status: 1, order: 1 });
 

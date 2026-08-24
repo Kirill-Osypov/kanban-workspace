@@ -13,9 +13,7 @@ const descriptionSchema = z
   .trim()
   .max(DESCRIPTION_MAX_LENGTH, `Description must be at most ${DESCRIPTION_MAX_LENGTH} characters`);
 
-export const mongoIdSchema = z
-  .string()
-  .regex(/^[a-fA-F0-9]{24}$/, 'Invalid id');
+export const mongoIdSchema = z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid id');
 
 export const idParamSchema = z.object({
   id: mongoIdSchema,

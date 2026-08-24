@@ -148,7 +148,9 @@ export async function moveCard(cardId: string, status: CardStatus, order: number
       await compactColumn(boardId, fromStatus, session);
     }
 
-    const updated = await Card.findById(card._id).session(session ?? null).lean();
+    const updated = await Card.findById(card._id)
+      .session(session ?? null)
+      .lean();
     if (!updated) {
       throw new HttpError(404, 'Card not found');
     }

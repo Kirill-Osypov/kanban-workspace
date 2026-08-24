@@ -17,7 +17,9 @@ export const getBoard: RequestHandler = async (req, res) => {
     throw new HttpError(404, 'Board not found');
   }
 
-  const cards = await Card.find({ boardId: board._id }).sort({ status: 1, order: 1, _id: 1 }).lean();
+  const cards = await Card.find({ boardId: board._id })
+    .sort({ status: 1, order: 1, _id: 1 })
+    .lean();
   res.json({ ...board, cards });
 };
 
@@ -35,7 +37,7 @@ export const updateBoard: RequestHandler = async (req, res) => {
     id,
     { title },
     {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     },
   ).lean();
