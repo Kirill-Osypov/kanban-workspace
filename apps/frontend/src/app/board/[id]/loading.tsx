@@ -1,5 +1,7 @@
-import { BoardSkeleton } from '@/components/board/BoardSkeleton';
+import BoardSkeleton from '@/components/board/BoardSkeleton';
 
-export default function BoardLoading() {
+function BoardLoading() {
   return <BoardSkeleton />;
 }
+
+export default BoardLoading;

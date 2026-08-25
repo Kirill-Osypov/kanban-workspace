@@ -1,10 +1,10 @@
-import styles from './ErrorMessage.module.scss';
+import styles from './styles.module.scss';
 
 export interface ErrorMessageProps {
   message: string | null | undefined;
 }
 
-export function ErrorMessage({ message }: ErrorMessageProps) {
+function ErrorMessage({ message }: ErrorMessageProps) {
   if (!message) {
     return null;
   }
@@ -15,3 +15,5 @@ export function ErrorMessage({ message }: ErrorMessageProps) {
     </p>
   );
 }
+
+export default ErrorMessage;

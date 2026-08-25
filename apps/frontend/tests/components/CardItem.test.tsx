@@ -3,7 +3,7 @@ import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { CardItem, CardPreview } from '@/components/board/CardItem';
+import CardItem, { CardPreview } from '@/components/board/CardItem';
 import { makeCard } from '../helpers/fixtures';
 
 function renderCard(card = makeCard({ title: 'Alpha', description: 'Details' })) {

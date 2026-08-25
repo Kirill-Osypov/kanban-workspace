@@ -1,13 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
-import { TextField } from '@/components/ui/TextField';
+import Button from '@/components/ui/Button';
+import { TextField } from '@/components/ui/Field';
 import { loadBoardSchema, type LoadBoardValues } from '@/lib/validation';
 import { useZodForm } from '@/lib/useZodForm';
-import styles from './LoadBoardForm.module.scss';
+import styles from './styles.module.scss';
 
-export function LoadBoardForm() {
+function LoadBoardForm() {
   const router = useRouter();
   const {
     register,
@@ -46,3 +46,5 @@ export function LoadBoardForm() {
     </form>
   );
 }
+
+export default LoadBoardForm;

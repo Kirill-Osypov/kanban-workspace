@@ -1,7 +1,7 @@
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BoardHeader } from '@/components/board/BoardHeader';
+import BoardHeader from '@/components/board/BoardHeader';
 import { mockError, mockJson, mockNoContent } from '../helpers/api';
 import { makeBoardWithCards } from '../helpers/fixtures';
 import { renderWithStore } from '../helpers/render';

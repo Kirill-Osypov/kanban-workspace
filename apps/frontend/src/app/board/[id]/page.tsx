@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import { BoardView } from '@/components/board/BoardView';
+import BoardView from '@/components/board/BoardView';
 import { boardIdSchema } from '@/lib/validation';
 
-export default async function BoardPage({ params }: PageProps<'/board/[id]'>) {
+async function BoardPage({ params }: PageProps<'/board/[id]'>) {
   const { id } = await params;
 
   // A malformed ID can never resolve to a board, so skip the request entirely.
@@ -12,3 +12,5 @@ export default async function BoardPage({ params }: PageProps<'/board/[id]'>) {
 
   return <BoardView boardId={id} />;
 }
+
+export default BoardPage;

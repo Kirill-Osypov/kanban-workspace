@@ -1,22 +1,22 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { Button } from '@/components/ui/Button';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import Button from '@/components/ui/Button';
+import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import { CopyIcon } from '@/components/ui/icons';
 import { getApiErrorMessage } from '@/store/api/baseApi';
 import { useDeleteBoardMutation } from '@/store/api/boardsApi';
-import { BoardTitleForm } from './BoardTitleForm';
-import styles from './BoardHeader.module.scss';
+import BoardTitleForm from '../BoardTitleForm';
+import styles from './styles.module.scss';
 
 export interface BoardHeaderProps {
   boardId: string;
   title: string;
 }
 
-export function BoardHeader({ boardId, title }: BoardHeaderProps) {
+function BoardHeader({ boardId, title }: BoardHeaderProps) {
   const router = useRouter();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -90,3 +90,5 @@ export function BoardHeader({ boardId, title }: BoardHeaderProps) {
     </header>
   );
 }
+
+export default BoardHeader;

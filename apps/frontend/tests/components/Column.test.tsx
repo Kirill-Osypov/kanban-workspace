@@ -2,7 +2,7 @@ import { DndContext } from '@dnd-kit/core';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Column } from '@/components/board/Column';
+import Column from '@/components/board/Column';
 import { makeCard } from '../helpers/fixtures';
 
 function renderColumn(props: Partial<React.ComponentProps<typeof Column>> = {}) {

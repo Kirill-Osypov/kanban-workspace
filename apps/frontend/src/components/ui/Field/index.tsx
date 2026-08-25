@@ -1,13 +1,13 @@
+import type { InputHTMLAttributes, Ref, TextareaHTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
-import type { InputHTMLAttributes, Ref, TextareaHTMLAttributes } from 'react';
-import styles from './TextField.module.scss';
+import styles from './styles.module.scss';
 
 interface FieldShellProps {
   id: string;
   label: string;
   hint?: string;
   error?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 function FieldShell({ id, label, hint, error, children }: FieldShellProps) {

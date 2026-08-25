@@ -1,15 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
+import ErrorMessage from '@/components/ui/ErrorMessage';
 import { formatDateTime } from '@/lib/format';
 import { getApiErrorMessage } from '@/store/api/baseApi';
 import { useListBoardsQuery } from '@/store/api/boardsApi';
-import styles from './RecentBoards.module.scss';
+import styles from './styles.module.scss';
 
 const RECENT_BOARDS_LIMIT = 10;
 
-export function RecentBoards() {
+function RecentBoards() {
   const { data: boards, isLoading, error } = useListBoardsQuery({ limit: RECENT_BOARDS_LIMIT });
 
   return (
@@ -56,3 +56,5 @@ export function RecentBoards() {
     </section>
   );
 }
+
+export default RecentBoards;

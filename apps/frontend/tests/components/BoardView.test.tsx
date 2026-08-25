@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import type { DndContextProps, DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { BoardView } from '@/components/board/BoardView';
+import BoardView from '@/components/board/BoardView';
 import { createGate, mockError, mockJson, mockNoContent } from '../helpers/api';
 import { TestErrorBoundary } from '../helpers/ErrorBoundary';
 import { makeBoardWithCards, makeCard } from '../helpers/fixtures';

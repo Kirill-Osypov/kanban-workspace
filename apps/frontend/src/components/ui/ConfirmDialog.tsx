@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from './Button';
-import { Dialog } from './Dialog';
-import { ErrorMessage } from './ErrorMessage';
+import Button from './Button';
+import Dialog from './Dialog';
+import ErrorMessage from './ErrorMessage';
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -16,7 +16,7 @@ export interface ConfirmDialogProps {
   testId?: string;
 }
 
-export function ConfirmDialog({
+function ConfirmDialog({
   open,
   onOpenChange,
   title,
@@ -54,3 +54,5 @@ export function ConfirmDialog({
     </Dialog>
   );
 }
+
+export default ConfirmDialog;

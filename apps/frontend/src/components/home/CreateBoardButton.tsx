@@ -1,18 +1,18 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Dialog } from '@/components/ui/Dialog';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
-import { TextField } from '@/components/ui/TextField';
+import { useRouter } from 'next/navigation';
+import Button from '@/components/ui/Button';
+import Dialog from '@/components/ui/Dialog';
+import ErrorMessage from '@/components/ui/ErrorMessage';
+import { TextField } from '@/components/ui/Field';
 import { PlusIcon } from '@/components/ui/icons';
 import { useZodForm } from '@/lib/useZodForm';
 import { boardTitleSchema, type BoardTitleValues } from '@/lib/validation';
 import { getApiErrorMessage } from '@/store/api/baseApi';
 import { useCreateBoardMutation } from '@/store/api/boardsApi';
 
-export function CreateBoardButton() {
+function CreateBoardButton() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [createBoard, { isLoading, error, reset }] = useCreateBoardMutation();
@@ -85,3 +85,5 @@ export function CreateBoardButton() {
     </>
   );
 }
+
+export default CreateBoardButton;

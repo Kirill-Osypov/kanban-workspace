@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { CardDialog } from '@/components/board/CardDialog';
+import CardDialog from '@/components/board/CardDialog';
 import { createGate, mockError, mockJson } from '../helpers/api';
 import { makeCard } from '../helpers/fixtures';
 import { renderWithStore } from '../helpers/render';

@@ -7,7 +7,7 @@ interface BoardErrorProps {
   reset: () => void;
 }
 
-export default function BoardError({ reset }: BoardErrorProps) {
+function BoardError({ reset }: BoardErrorProps) {
   return (
     <main className={styles.state} data-testid="board-error">
       <h1 className={styles.state__title}>Something broke</h1>
@@ -26,3 +26,5 @@ export default function BoardError({ reset }: BoardErrorProps) {
     </main>
   );
 }
+
+export default BoardError;

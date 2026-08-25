@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { BoardSkeleton } from '@/components/board/BoardSkeleton';
+import BoardSkeleton from '@/components/board/BoardSkeleton';
 
 describe('BoardSkeleton', () => {
   it('announces that the board is loading', () => {

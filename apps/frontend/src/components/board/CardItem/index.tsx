@@ -3,10 +3,10 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { clsx } from 'clsx';
-import { Button } from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import { EditIcon, GripIcon, TrashIcon } from '@/components/ui/icons';
 import type { Card } from '@/types/board';
-import styles from './CardItem.module.scss';
+import styles from './styles.module.scss';
 
 interface CardBodyProps {
   card: Card;
@@ -27,7 +27,7 @@ export interface CardItemProps {
   onDelete: (card: Card) => void;
 }
 
-export function CardItem({ card, onEdit, onDelete }: CardItemProps) {
+function CardItem({ card, onEdit, onDelete }: CardItemProps) {
   const {
     attributes,
     listeners,
@@ -86,7 +86,6 @@ export function CardItem({ card, onEdit, onDelete }: CardItemProps) {
   );
 }
 
-/** Static copy rendered inside the dnd-kit DragOverlay. */
 export function CardPreview({ card }: CardBodyProps) {
   return (
     <article className={clsx(styles.card, styles['card--overlay'])}>
@@ -99,3 +98,5 @@ export function CardPreview({ card }: CardBodyProps) {
     </article>
   );
 }
+
+export default CardItem;

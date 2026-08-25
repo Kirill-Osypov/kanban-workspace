@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { CreateBoardButton } from '@/components/home/CreateBoardButton';
+import CreateBoardButton from '@/components/home/CreateBoardButton';
 import { createGate, mockError, mockJson } from '../helpers/api';
 import { makeBoard } from '../helpers/fixtures';
 import { renderWithStore } from '../helpers/render';

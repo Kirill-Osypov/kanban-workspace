@@ -25,7 +25,6 @@ function isApiErrorBody(value: unknown): value is ApiErrorBody {
   );
 }
 
-/** Unwraps the backend's `{ error: string }` body into a message for the UI. */
 export function getApiErrorMessage(error: ApiError | undefined): string | null {
   if (!error) {
     return null;

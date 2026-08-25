@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description: 'Anonymous kanban boards for task management',
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={clsx(manrope.variable, jetbrainsMono.variable)}>
       <body>
@@ -32,3 +32,5 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     </html>
   );
 }
+
+export default RootLayout;

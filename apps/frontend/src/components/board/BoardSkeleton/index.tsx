@@ -1,7 +1,7 @@
 import { COLUMNS } from '@/lib/columns';
-import styles from './BoardSkeleton.module.scss';
+import styles from './styles.module.scss';
 
-export function BoardSkeleton() {
+function BoardSkeleton() {
   return (
     <div className={styles.skeleton} aria-busy data-testid="board-skeleton">
       <div className={styles.skeleton__header} />
@@ -17,3 +17,5 @@ export function BoardSkeleton() {
     </div>
   );
 }
+
+export default BoardSkeleton;

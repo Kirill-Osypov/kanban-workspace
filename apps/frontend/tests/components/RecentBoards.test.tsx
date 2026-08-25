@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { RecentBoards } from '@/components/home/RecentBoards';
+import RecentBoards from '@/components/home/RecentBoards';
 import { createGate, mockError, mockJson } from '../helpers/api';
 import { makeBoard } from '../helpers/fixtures';
 import { renderWithStore } from '../helpers/render';

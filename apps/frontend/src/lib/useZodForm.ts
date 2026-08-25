@@ -18,10 +18,6 @@ interface UseZodFormOptions<TValues extends FieldValues> extends Omit<
   defaultValues: DefaultValues<TValues>;
 }
 
-/**
- * `useForm` pre-wired to a zod schema, so every form validates against the same
- * rules the backend enforces.
- */
 export function useZodForm<TValues extends FieldValues>(
   schema: z.ZodType<TValues, TValues>,
   options: UseZodFormOptions<TValues>,

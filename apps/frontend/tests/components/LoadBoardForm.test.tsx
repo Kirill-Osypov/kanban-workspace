@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { LoadBoardForm } from '@/components/home/LoadBoardForm';
+import LoadBoardForm from '@/components/home/LoadBoardForm';
 import { renderWithStore } from '../helpers/render';
 import { routerMock } from '../helpers/router';
 

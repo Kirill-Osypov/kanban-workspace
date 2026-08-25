@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Button } from '@/components/ui/Button';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
-import { TextArea, TextField } from '@/components/ui/TextField';
+import Button from '@/components/ui/Button';
+import ErrorMessage from '@/components/ui/ErrorMessage';
+import { TextArea, TextField } from '@/components/ui/Field';
 import { CopyIcon, EditIcon, GripIcon, PlusIcon, TrashIcon } from '@/components/ui/icons';
 
 describe('Button', () => {

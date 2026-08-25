@@ -1,9 +1,9 @@
-import { CreateBoardButton } from '@/components/home/CreateBoardButton';
-import { LoadBoardForm } from '@/components/home/LoadBoardForm';
-import { RecentBoards } from '@/components/home/RecentBoards';
+import CreateBoardButton from '@/components/home/CreateBoardButton';
+import LoadBoardForm from '@/components/home/LoadBoardForm';
+import RecentBoards from '@/components/home/RecentBoards';
 import styles from './page.module.scss';
 
-export default function HomePage() {
+function HomePage() {
   return (
     <main className={styles.home}>
       <div className={styles.home__content}>
@@ -25,3 +25,5 @@ export default function HomePage() {
     </main>
   );
 }
+
+export default HomePage;

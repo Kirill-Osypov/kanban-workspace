@@ -1,8 +1,8 @@
 'use client';
 
-import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import type { ReactNode } from 'react';
-import styles from './Dialog.module.scss';
+import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import styles from './styles.module.scss';
 
 export interface DialogProps {
   open: boolean;
@@ -15,15 +15,7 @@ export interface DialogProps {
   testId?: string;
 }
 
-export function Dialog({
-  open,
-  onOpenChange,
-  title,
-  description,
-  children,
-  footer,
-  testId,
-}: DialogProps) {
+function Dialog({ open, onOpenChange, title, description, children, footer, testId }: DialogProps) {
   return (
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       <BaseDialog.Portal>
@@ -44,5 +36,7 @@ export function Dialog({
     </BaseDialog.Root>
   );
 }
+
+export default Dialog;
 
 export const DialogClose = BaseDialog.Close;

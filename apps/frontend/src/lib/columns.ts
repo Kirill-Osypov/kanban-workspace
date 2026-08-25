@@ -19,11 +19,6 @@ export function isCardStatus(value: string): value is CardStatus {
 
 export type CardsByStatus = Record<CardStatus, Card[]>;
 
-/**
- * Splits a flat card list into columns sorted by `order`. The backend keeps
- * `order` compact per column, but `_id` breaks ties so the render stays stable
- * while an optimistic update is in flight.
- */
 export function groupCardsByStatus(cards: readonly Card[]): CardsByStatus {
   const grouped: CardsByStatus = { todo: [], 'in-progress': [], done: [] };
 
@@ -44,12 +39,6 @@ function renumber(grouped: CardsByStatus): Card[] {
   );
 }
 
-/**
- * Mirrors the backend `moveCard` service: the card is pulled out of its column,
- * inserted at the clamped target index, and both affected columns are renumbered
- * to a compact `0..n-1` range. Keeping the two in sync is what lets the
- * optimistic update survive without a refetch flicker.
- */
 export function applyCardMove(
   cards: readonly Card[],
   cardId: string,
@@ -71,7 +60,6 @@ export function applyCardMove(
   return renumber(grouped);
 }
 
-/** Removes a card and closes the resulting gap in its column. */
 export function applyCardRemoval(cards: readonly Card[], cardId: string): Card[] {
   const grouped = groupCardsByStatus(cards.filter((card) => card._id !== cardId));
   return renumber(grouped);

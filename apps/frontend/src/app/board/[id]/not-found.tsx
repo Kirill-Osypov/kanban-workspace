@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import styles from './states.module.scss';
 
-export default function BoardNotFound() {
+function BoardNotFound() {
   return (
     <main className={styles.state} data-testid="board-not-found">
       <h1 className={styles.state__title}>Board not found</h1>
@@ -14,3 +14,5 @@ export default function BoardNotFound() {
     </main>
   );
 }
+
+export default BoardNotFound;

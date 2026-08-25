@@ -13,25 +13,25 @@ import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { notFound } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
+import ConfirmDialog from '@/components/ui/ConfirmDialog';
+import ErrorMessage from '@/components/ui/ErrorMessage';
 import { COLUMNS, groupCardsByStatus, isCardStatus } from '@/lib/columns';
 import { getApiErrorMessage, isNotFoundError } from '@/store/api/baseApi';
 import { useGetBoardQuery } from '@/store/api/boardsApi';
 import { useDeleteCardMutation, useMoveCardMutation } from '@/store/api/cardsApi';
 import type { Card, CardStatus } from '@/types/board';
-import { BoardHeader } from './BoardHeader';
-import { BoardSkeleton } from './BoardSkeleton';
-import { CardDialog, type CardDialogTarget } from './CardDialog';
-import { CardPreview } from './CardItem';
-import { Column } from './Column';
-import styles from './BoardView.module.scss';
+import BoardHeader from '../BoardHeader';
+import BoardSkeleton from '../BoardSkeleton';
+import CardDialog, { type CardDialogTarget } from '../CardDialog';
+import { CardPreview } from '../CardItem';
+import Column from '../Column';
+import styles from './styles.module.scss';
 
 export interface BoardViewProps {
   boardId: string;
 }
 
-export function BoardView({ boardId }: BoardViewProps) {
+function BoardView({ boardId }: BoardViewProps) {
   const { data: board, isLoading, error } = useGetBoardQuery(boardId);
   const [moveCard, moveState] = useMoveCardMutation();
   const [deleteCard, deleteState] = useDeleteCardMutation();
@@ -162,6 +162,8 @@ export function BoardView({ boardId }: BoardViewProps) {
   );
 }
 
+export default BoardView;
+
 interface DropTarget {
   status: CardStatus;
   order: number;
@@ -182,8 +184,6 @@ function resolveDropTarget(
 
   if (isCardStatus(id)) {
     const length = columns[id].length;
-    // Within the same column the card first leaves its slot, so the last free
-    // index is one lower than the current column length.
     return { status: id, order: id === activeCard.status ? length - 1 : length };
   }
 

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Dialog, DialogClose } from '@/components/ui/Dialog';
+import Dialog, { DialogClose } from '@/components/ui/Dialog';
 
 describe('Dialog', () => {
   it('renders the title, body and description while open', () => {

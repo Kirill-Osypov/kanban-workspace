@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Dialog } from '@/components/ui/Dialog';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
-import { TextArea, TextField } from '@/components/ui/TextField';
+import Button from '@/components/ui/Button';
+import Dialog from '@/components/ui/Dialog';
+import ErrorMessage from '@/components/ui/ErrorMessage';
+import { TextArea, TextField } from '@/components/ui/Field';
 import { useZodForm } from '@/lib/useZodForm';
 import { cardSchema, type CardValues } from '@/lib/validation';
 import { getApiErrorMessage } from '@/store/api/baseApi';
 import { useCreateCardMutation, useUpdateCardMutation } from '@/store/api/cardsApi';
 import type { Card, CardStatus } from '@/types/board';
-import styles from './CardDialog.module.scss';
+import styles from './styles.module.scss';
 
 export type CardDialogTarget =
   { mode: 'create'; status: CardStatus } | { mode: 'edit'; card: Card };
@@ -23,7 +23,7 @@ export interface CardDialogProps {
 
 const EMPTY_VALUES: CardValues = { title: '', description: '' };
 
-export function CardDialog({ boardId, target, onClose }: CardDialogProps) {
+function CardDialog({ boardId, target, onClose }: CardDialogProps) {
   const [createCard, createState] = useCreateCardMutation();
   const [updateCard, updateState] = useUpdateCardMutation();
 
@@ -130,3 +130,5 @@ export function CardDialog({ boardId, target, onClose }: CardDialogProps) {
     </Dialog>
   );
 }
+
+export default CardDialog;

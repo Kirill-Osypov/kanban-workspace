@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Mirrors apps/backend/src/validation/limits.ts so the client rejects the same
-// input the API would reject.
 export const TITLE_MAX_LENGTH = 120;
 export const DESCRIPTION_MAX_LENGTH = 2000;
 

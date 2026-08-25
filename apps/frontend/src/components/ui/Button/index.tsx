@@ -1,6 +1,6 @@
-import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
-import styles from './Button.module.scss';
+import { clsx } from 'clsx';
+import styles from './styles.module.scss';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'md' | 'sm' | 'icon';
@@ -13,7 +13,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   ref?: Ref<HTMLButtonElement>;
 }
 
-export function Button({
+function Button({
   variant = 'secondary',
   size = 'md',
   fullWidth = false,
@@ -36,3 +36,5 @@ export function Button({
     </button>
   );
 }
+
+export default Button;

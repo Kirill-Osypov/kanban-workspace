@@ -3,11 +3,11 @@
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { clsx } from 'clsx';
-import { Button } from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import { PlusIcon } from '@/components/ui/icons';
 import type { Card, CardStatus } from '@/types/board';
-import { CardItem } from './CardItem';
-import styles from './Column.module.scss';
+import CardItem from '../CardItem';
+import styles from './styles.module.scss';
 
 export interface ColumnProps {
   status: CardStatus;
@@ -18,7 +18,7 @@ export interface ColumnProps {
   onDeleteCard: (card: Card) => void;
 }
 
-export function Column({ status, title, cards, onAddCard, onEditCard, onDeleteCard }: ColumnProps) {
+function Column({ status, title, cards, onAddCard, onEditCard, onDeleteCard }: ColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id: status, data: { type: 'column', status } });
 
   const cardIds = cards.map((card) => card._id);
@@ -66,3 +66,5 @@ export function Column({ status, title, cards, onAddCard, onEditCard, onDeleteCa
     </section>
   );
 }
+
+export default Column;

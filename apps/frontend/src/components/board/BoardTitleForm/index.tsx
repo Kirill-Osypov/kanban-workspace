@@ -1,21 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/Button';
-import { ErrorMessage } from '@/components/ui/ErrorMessage';
+import Button from '@/components/ui/Button';
+import ErrorMessage from '@/components/ui/ErrorMessage';
 import { useZodForm } from '@/lib/useZodForm';
 import { boardTitleSchema, type BoardTitleValues } from '@/lib/validation';
 import { getApiErrorMessage } from '@/store/api/baseApi';
 import { useRenameBoardMutation } from '@/store/api/boardsApi';
 import { clsx } from 'clsx';
-import styles from './BoardTitleForm.module.scss';
+import styles from './styles.module.scss';
 
 export interface BoardTitleFormProps {
   boardId: string;
   title: string;
 }
 
-export function BoardTitleForm({ boardId, title }: BoardTitleFormProps) {
+function BoardTitleForm({ boardId, title }: BoardTitleFormProps) {
   const [editing, setEditing] = useState(false);
   const [renameBoard, { isLoading, error, reset: resetMutation }] = useRenameBoardMutation();
 
@@ -94,3 +94,5 @@ export function BoardTitleForm({ boardId, title }: BoardTitleFormProps) {
     </form>
   );
 }
+
+export default BoardTitleForm;
