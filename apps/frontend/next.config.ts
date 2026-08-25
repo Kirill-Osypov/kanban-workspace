@@ -4,7 +4,7 @@ import type { NextConfig } from 'next';
 const stylesRoot = path.join(process.cwd(), 'src');
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  output: process.env.VERCEL ? undefined : 'standalone',
   // Trace files from the monorepo root so the Docker image includes hoisted deps.
   outputFileTracingRoot: path.join(import.meta.dirname, '../..'),
   sassOptions: {
