@@ -10,7 +10,25 @@ export function createApp(): Express {
 
   app.use(
     cors({
-      origin: env.corsOrigin,
+      origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+
+        const isAllowed =
+          origin === 'http://localhost:3000' ||
+          origin === env.corsOrigin ||
+          (origin.includes('kanban-workspace-frontend') && origin.endsWith('.vercel.app'));
+
+        if (isAllowed) {
+          callback(null, true);
+        } else {
+          callback(
+            new Error(
+              `Blocked by CORS policy: The origin '${origin}' is not allowed to access this server.`,
+            ),
+          );
+        }
+      },
+      credentials: true,
     }),
   );
   app.use(express.json());

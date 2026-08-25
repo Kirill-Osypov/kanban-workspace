@@ -2,6 +2,8 @@
 
 Monorepo for anonymous kanban boards: a Next.js frontend and an Express + MongoDB API.
 
+Live app: [https://kanban-workspace-frontend.vercel.app/](https://kanban-workspace-frontend.vercel.app/)
+
 ## Stack
 
 | Package            | Path            | Technologies                                                                   |
